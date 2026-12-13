@@ -3,8 +3,6 @@
   <img src="logo.jpg" alt="FurniCheck Logo" width="300">
 </p>
 
-<h1 align="center">FurniCheck</h1>
-
 <h3 align="center">
 Lightweight and Reliable Furniture Damage Detection Using Deep Learning
 </h3>
