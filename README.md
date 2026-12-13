@@ -3,6 +3,8 @@
   <img src="logo.jpg" alt="FurniCheck Logo" width="300">
 </p>
 
+---
+
 <h3 align="center">
 Lightweight and Reliable Furniture Damage Detection Using Deep Learning
 </h3>
@@ -242,11 +244,16 @@ FurniCheck integrates the trained lightweight model into a functional web applic
 ### Application Interface
 
 <p align="center">
-  <img src="fugers/FurniCheck/11.png" alt="Furniture Inspection Interface" width="18%">
-  <img src="fugers/FurniCheck/22.png" alt="Photograph Upload" width="18%">
-  <img src="fugers/FurniCheck/33.png" alt="Furniture Assessment" width="18%">
-  <img src="fugers/FurniCheck/44.png" alt="Condition Assessment Result" width="18%">
-  <img src="fugers/FurniCheck/55.png" alt="Inspection History" width="18%">
+  <img src="FurniCheck_photos/11.png" width="18%">
+  <img src="FurniCheck_photos/22.png" width="18%">
+  <img src="FurniCheck_photos/33.png" width="18%">
+  <img src="FurniCheck_photos/44.png" width="18%">
+  <img src="FurniCheck_photos/55.png" width="18%">
+</p>
+
+<p align="center">
+  <em>FurniCheck mobile interface showcasing furniture inspection,
+  photograph upload, condition assessment, and inspection history.</em>
 </p>
 
 <p align="center">
