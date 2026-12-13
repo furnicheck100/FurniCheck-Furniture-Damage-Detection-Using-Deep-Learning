@@ -1,0 +1,28 @@
+{
+  "model_kind": "student",
+  "deployment_model": "M4",
+  "calibration": {
+    "method": "none"
+  },
+  "thresholds": {
+    "classification": 0.48,
+    "t_low": 0.19,
+    "t_high": 0.5900000000000001
+  },
+  "preprocessing": {
+    "module": "inference/furniture_preprocessing.py",
+    "sizes": [
+      224,
+      448
+    ],
+    "pad_rgb": [
+      127,
+      127,
+      127
+    ]
+  },
+  "student": {
+    "weights": "models/students/M4_T1_a0.3_seed42.pt",
+    "arch": "mobilenet_v3_large + linear head, 224x224"
+  }
+}

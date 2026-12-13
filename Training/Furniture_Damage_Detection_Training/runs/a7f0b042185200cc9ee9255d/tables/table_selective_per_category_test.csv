@@ -1,0 +1,4 @@
+category,n,coverage,selective_accuracy,fn_before,fn_after,n_rejected
+chair,74,0.797,0.864,8,3,15
+sofa,74,0.797,0.898,4,3,15
+table,74,0.703,0.865,3,2,22

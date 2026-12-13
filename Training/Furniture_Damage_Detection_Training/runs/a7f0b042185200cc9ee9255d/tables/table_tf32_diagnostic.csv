@@ -1,0 +1,3 @@
+cudnn_tf32,max_logit_diff,mean_logit_diff,max_probability_diff,decision_agreement,within_tolerance
+True,0.007746458053588867,0.0030053008813410997,0.0018985929581983862,1.0,False
+False,0.0,0.0,0.0,1.0,True

@@ -1,2 +1,4 @@
 Raw_Data/*.zip filter=lfs diff=lfs merge=lfs -text
 Preprocessing/*.zip filter=lfs diff=lfs merge=lfs -text
+Training/**/*.pt filter=lfs diff=lfs merge=lfs -text
+Training/**/*.npz filter=lfs diff=lfs merge=lfs -text

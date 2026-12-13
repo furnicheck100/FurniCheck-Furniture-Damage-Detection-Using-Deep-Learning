@@ -1,0 +1,3 @@
+setting,coverage,rejection_rate,n_rejected,selective_accuracy,selective_risk,fn_before,fn_after,fp_before,fp_after,incorrect_rejected,correct_rejected,incorrect_total,accepted_precision,accepted_recall,cost
+"calibrated, no rejection",1.0,0.0,0,0.8279,0.1721,94,94,126,126,0,0,220,0.8125,0.8531,0.5649
+calibrated + selective prediction,0.7465,0.2535,324,0.8994,0.1006,94,20,126,76,124,200,220,0.8683,0.9616,0.4507

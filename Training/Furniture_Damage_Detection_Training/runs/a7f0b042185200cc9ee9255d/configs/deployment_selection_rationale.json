@@ -1,0 +1,12 @@
+{
+  "general_selected": "M0",
+  "lightweight_selected": "M4",
+  "final_deployment": "M4",
+  "lightweight_candidates": [
+    "M3",
+    "M4"
+  ],
+  "lightweight_selection_rule": "highest development AUROC, then recall, latency and size",
+  "reason": "Prioritize lightweight deep learning deployment",
+  "protocol_revision": "Deployment objective revised after development results and before final test evaluation"
+}

@@ -1,0 +1,14 @@
+{
+  "proj_dim": 64,
+  "dropout": 0.0,
+  "lr": 0.0001,
+  "max_epochs": 30,
+  "patience": 5,
+  "batch_size": 32,
+  "holdout": 0.15,
+  "wd_grid": [
+    0.01
+  ],
+  "optimizer": "Adam",
+  "wd": 0.01
+}

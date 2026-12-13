@@ -1,0 +1,16 @@
+metric,value,ci95_low,ci95_high
+coverage,0.7658,0.7117,0.8243
+rejection_rate,0.2342,0.1757,0.2883
+selective_accuracy,0.8765,0.8245,0.9217
+selective_risk,0.1235,0.0783,0.1755
+accepted_precision,0.8762,0.8155,0.9333
+accepted_recall,0.92,0.8621,0.9691
+n,222.0,,
+n_rejected,52.0,,
+fn_before,15.0,,
+fn_after,8.0,,
+fp_before,24.0,,
+fp_after,13.0,,
+incorrect_rejected,18.0,,
+correct_rejected,34.0,,
+incorrect_total,39.0,,

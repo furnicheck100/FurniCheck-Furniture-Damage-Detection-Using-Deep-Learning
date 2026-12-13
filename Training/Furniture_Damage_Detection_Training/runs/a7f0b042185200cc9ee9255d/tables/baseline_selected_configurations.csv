@@ -1,0 +1,10 @@
+decision,choice,evidence
+Image resolution (stage 1),448,"mean AUROC over C: {224: 0.9749, 448: 0.9782}"
+DINOv2 representation (stage 2),both,"mean AUROC over C: {'both': 0.9797, 'cls': 0.9782, 'mean': 0.9711}"
+Feature combination (stage 3),both kept: M0 and M1,"mean AUROC over C: {'DINOv2': 0.9797, 'DINOv2 + CLIP': 0.9865}"
+M0: C (stage 4),0.01,"best of grid [1e-05, 0.0001, 0.001, 0.01, 0.1, 1.0, 10.0]"
+M0: class_weight (stage 5),None,"{'none': 0.9811, 'balanced': 0.9811}"
+M0: final after verification (stage 6),"res 448, rep both, C 0.01",override of staged choice: False
+M1: C (stage 4),0.01,"best of grid [1e-05, 0.0001, 0.001, 0.01, 0.1, 1.0, 10.0]"
+M1: class_weight (stage 5),None,"{'none': 0.9876, 'balanced': 0.9876}"
+M1: final after verification (stage 6),"res 448, rep both, C 0.01",override of staged choice: False

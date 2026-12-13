@@ -1,0 +1,19 @@
+{
+  "machine": "DESKTOP-CENGMSK",
+  "machine_id": "27214211523938",
+  "os": "Windows-10-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel",
+  "python": "3.11.9",
+  "torch": "2.11.0+cu128",
+  "torchvision": "0.26.0+cu128",
+  "transformers": "5.27.0",
+  "sklearn": "1.9.1",
+  "numpy": "2.4.6",
+  "pandas": "3.1.2",
+  "cuda": "12.8",
+  "cudnn": 91900,
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3060 Ti",
+  "vram_bytes": 8589410304,
+  "gpu_identity": "GPU-92510efa-34e9-6751-c4cd-5ae78e62d33e, 610.88"
+}

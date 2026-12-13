@@ -1,0 +1,72 @@
+model,component,block,params,trainable_params,frozen_params,macs,extra_ops_estimate,flops_estimate,extended_ops_estimate,trainable_pct
+M0,dino,embeddings,1506048,0,1506048,462422016,786432,924844032,925630464,0.0
+M0,dino,encoder,85072896,0,85072896,87058022400,236160000,174116044800,174352204800,0.0
+M0,dino,layernorm,1536,0,1536,0,6297600,0,6297600,0.0
+M0,dino,root parameters,0,0,0,0,0,0,0,0.0
+M0,dino,attention matrix products (analytic),0,0,0,19365120000,0,38730240000,38730240000,0.0
+M0,dino,attention scaling and softmax (estimated),0,0,0,0,907740000,0,907740000,0.0
+M0,dino,transformer residual additions (estimated),0,0,0,0,18892800,0,18892800,0.0
+M0,dino,patch mean pooling (estimated),0,0,0,0,786432,0,786432,0.0
+M0,lr,linear classifier,1537,1537,0,1536,1,3072,3073,100.0
+M0,lr,feature standardization (estimated),0,0,0,0,3072,0,3072,0.0
+M1,dino,embeddings,1506048,0,1506048,462422016,786432,924844032,925630464,0.0
+M1,dino,encoder,85072896,0,85072896,87058022400,236160000,174116044800,174352204800,0.0
+M1,dino,layernorm,1536,0,1536,0,6297600,0,6297600,0.0
+M1,dino,root parameters,0,0,0,0,0,0,0,0.0
+M1,dino,attention matrix products (analytic),0,0,0,19365120000,0,38730240000,38730240000,0.0
+M1,dino,attention scaling and softmax (estimated),0,0,0,0,907740000,0,907740000,0.0
+M1,dino,transformer residual additions (estimated),0,0,0,0,18892800,0,18892800,0.0
+M1,dino,patch mean pooling (estimated),0,0,0,0,786432,0,786432,0.0
+M1,clip,vision_model,85799424,0,85799424,16847732736,46605312,33695465472,33742070784,0.0
+M1,clip,visual_projection,393216,0,393216,393216,0,786432,786432,0.0
+M1,clip,root parameters,0,0,0,0,0,0,0,0.0
+M1,clip,attention matrix products (analytic),0,0,0,715327488,0,1430654976,1430654976,0.0
+M1,clip,attention scaling and softmax (estimated),0,0,0,0,33530976,0,33530976,0.0
+M1,clip,transformer residual additions (estimated),0,0,0,0,3631104,0,3631104,0.0
+M1,lr,linear classifier,2049,2049,0,2048,1,4096,4097,100.0
+M1,lr,feature standardization (estimated),0,0,0,0,4096,0,4096,0.0
+M2,dino,embeddings,1506048,0,1506048,462422016,786432,924844032,925630464,0.0
+M2,dino,encoder,85072896,0,85072896,87058022400,236160000,174116044800,174352204800,0.0
+M2,dino,layernorm,1536,0,1536,0,6297600,0,6297600,0.0
+M2,dino,root parameters,0,0,0,0,0,0,0,0.0
+M2,dino,attention matrix products (analytic),0,0,0,19365120000,0,38730240000,38730240000,0.0
+M2,dino,attention scaling and softmax (estimated),0,0,0,0,907740000,0,907740000,0.0
+M2,dino,transformer residual additions (estimated),0,0,0,0,18892800,0,18892800,0.0
+M2,dino,patch mean pooling (estimated),0,0,0,0,786432,0,786432,0.0
+M2,clip,vision_model,85799424,0,85799424,16847732736,46605312,33695465472,33742070784,0.0
+M2,clip,visual_projection,393216,0,393216,393216,0,786432,786432,0.0
+M2,clip,root parameters,0,0,0,0,0,0,0,0.0
+M2,clip,attention matrix products (analytic),0,0,0,715327488,0,1430654976,1430654976,0.0
+M2,clip,attention scaling and softmax (estimated),0,0,0,0,33530976,0,33530976,0.0
+M2,clip,transformer residual additions (estimated),0,0,0,0,3631104,0,3631104,0.0
+M2,fusion,proj_d,98368,98368,0,98304,64,196608,196672,100.0
+M2,fusion,proj_c,32832,32832,0,32768,64,65536,65600,100.0
+M2,fusion,norm_d,128,128,0,0,512,0,512,100.0
+M2,fusion,norm_c,128,128,0,0,512,0,512,100.0
+M2,fusion,gate,258,258,0,256,2,512,514,100.0
+M2,fusion,drop,0,0,0,0,0,0,0,0.0
+M2,fusion,out,65,65,0,64,1,128,129,100.0
+M2,fusion,root parameters,0,0,0,0,0,0,0,0.0
+M2,fusion,feature standardization (estimated),0,0,0,0,4096,0,4096,0.0
+M2,fusion,weighted feature combination (estimated),0,0,0,0,192,0,192,0.0
+M2,fusion,gate softmax (estimated),0,0,0,0,10,0,10,0.0
+M3,student,features,2971952,0,2971952,214080960,17769600,428161920,445931520,0.0
+M3,student,pool,0,0,0,0,47040,0,47040,0.0
+M3,student,head,961,961,0,960,1,1920,1921,100.0
+M3,student,root parameters,0,0,0,0,0,0,0,0.0
+M4,student,features,2971952,0,2971952,214080960,17769600,428161920,445931520,0.0
+M4,student,pool,0,0,0,0,47040,0,47040,0.0
+M4,student,head,961,961,0,960,1,1920,1921,100.0
+M4,student,root parameters,0,0,0,0,0,0,0,0.0
+M5,student,features,2971952,0,2971952,214080960,17769600,428161920,445931520,0.0
+M5,student,pool,0,0,0,0,47040,0,47040,0.0
+M5,student,head,961,961,0,960,1,1920,1921,100.0
+M5,student,root parameters,0,0,0,0,0,0,0,0.0
+M0,postprocessing,sigmoid probability (estimated),0,0,0,0,4,0,4,0.0
+M1,postprocessing,sigmoid probability (estimated),0,0,0,0,4,0,4,0.0
+M2,postprocessing,sigmoid probability (estimated),0,0,0,0,4,0,4,0.0
+M3,postprocessing,sigmoid probability (estimated),0,0,0,0,4,0,4,0.0
+M4,postprocessing,sigmoid probability (estimated),0,0,0,0,4,0,4,0.0
+M5,postprocessing,sigmoid probability (estimated),0,0,0,0,4,0,4,0.0
+M5,uncertainty,binary entropy (estimated),0,0,0,0,7,0,7,0.0
+M5,uncertainty,confidence calculation (estimated),0,0,0,0,1,0,1,0.0

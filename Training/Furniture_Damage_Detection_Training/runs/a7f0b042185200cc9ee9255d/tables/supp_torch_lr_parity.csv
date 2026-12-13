@@ -1,0 +1,5 @@
+model,device,max_abs_logit_diff,passed
+M0,cuda,1.332312328905516e-06,True
+M0,cpu,1.1844160257012959e-06,True
+M1,cuda,1.5181526134000478e-06,True
+M1,cpu,1.7677384072101177e-06,True

@@ -1,0 +1,20 @@
+{
+  "teacher": {
+    "model_id": "M1",
+    "kind": "lr",
+    "res": 448,
+    "rep": "both",
+    "clip": true,
+    "C": 0.01,
+    "class_weight": null,
+    "use_clip": true,
+    "artifact": "models/M1_lr.joblib"
+  },
+  "dev_auroc": {
+    "M0": 0.9811332950789102,
+    "M1": 0.9875588096248196,
+    "M2": 0.9866622105876891
+  },
+  "rule": "highest mean development AUROC; ties (<1e-4) -> simpler model",
+  "decided_before_test": true
+}

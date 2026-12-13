@@ -1,0 +1,3 @@
+model,accuracy_mean,accuracy_std,precision_mean,precision_std,recall_mean,recall_std,specificity_mean,specificity_std,f1_mean,f1_std,auroc_mean,auroc_std,ap_mean,ap_std
+Majority-class reference,0.5008,0.001,0.5008,0.001,1.0,0.0,0.0,0.0,0.6674,0.0009,0.5,0.0,0.5008,0.001
+M0 — DINOv2 + Logistic Regression,0.9358,0.0161,0.9479,0.0279,0.9234,0.0133,0.9483,0.029,0.9353,0.0157,0.9811,0.0076,0.9834,0.0061

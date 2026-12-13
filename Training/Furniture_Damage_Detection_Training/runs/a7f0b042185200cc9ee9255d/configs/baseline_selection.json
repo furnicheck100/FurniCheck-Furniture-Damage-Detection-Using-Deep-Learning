@@ -1,0 +1,59 @@
+{
+  "_done": [
+    "baseline_stage1_resolution",
+    "baseline_stage2_representation",
+    "baseline_stage3_features",
+    "baseline_stage4_regularisation",
+    "baseline_stage5_class_weight",
+    "baseline_stage6_verification"
+  ],
+  "resolution": 448,
+  "representation": "both",
+  "representation_runner_up": "cls",
+  "stage3_means": {
+    "DINOv2": 0.9797,
+    "DINOv2 + CLIP": 0.9865
+  },
+  "M0_C": 0.01,
+  "M1_C": 0.01,
+  "M0_class_weight": null,
+  "M1_class_weight": null,
+  "M0": {
+    "res": 448,
+    "rep": "both",
+    "clip": false,
+    "C": 0.01,
+    "class_weight": null,
+    "verified_override": false,
+    "staged": {
+      "res": 448,
+      "rep": "both",
+      "C": 0.01
+    },
+    "best_in_verification": {
+      "res": 448,
+      "rep": "both",
+      "C": 0.01,
+      "auroc_mean": 0.9811332950789102
+    }
+  },
+  "M1": {
+    "res": 448,
+    "rep": "both",
+    "clip": true,
+    "C": 0.01,
+    "class_weight": null,
+    "verified_override": false,
+    "staged": {
+      "res": 448,
+      "rep": "both",
+      "C": 0.01
+    },
+    "best_in_verification": {
+      "res": 448,
+      "rep": "cls",
+      "C": 0.01,
+      "auroc_mean": 0.9879013687020348
+    }
+  }
+}

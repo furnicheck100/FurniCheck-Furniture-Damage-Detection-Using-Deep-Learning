@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "model": "clip",
+  "checkpoint": "openai/clip-vit-base-patch16",
+  "resolution": 224,
+  "view": "flip",
+  "norm_mean": [
+    0.48145466,
+    0.4578275,
+    0.40821073
+  ],
+  "norm_std": [
+    0.26862954,
+    0.26130258,
+    0.27577711
+  ],
+  "image_ids_sha": "521633ce66d969e5b3f2422934b13e3a298eb312bfccc55bc3376dfd43820a57",
+  "preprocessing_config_sha": "bff4f75c9cef2d1c41246b1e496bcd7a875a1ddea56559a3d0c96728c72be8e9",
+  "n_images": 1500,
+  "scope": "dev",
+  "run": "a7f0b042185200cc9ee9255d0a147411336bf1351ec241f03df049ffc907caa1",
+  "feature_dims": {
+    "emb": 512
+  },
+  "torch": "2.11.0+cu128",
+  "transformers": "5.27.0",
+  "created": "2026-12-08 05:45:46"
+}

@@ -1,0 +1,4 @@
+model,accuracy_mean,precision_mean,recall_mean,specificity_mean,f1_mean,auroc_mean,ap_mean,accuracy_std,precision_std,recall_std,specificity_std,f1_std,auroc_std,ap_std,key,params_total,size_mib_fp32,gpu_latency_ms_median,gpu_throughput_img_s_bs32,cpu_latency_ms_median,gpu_peak_mem_mib_bs32
+Teacher,0.948,0.956,0.939,0.956,0.947,0.988,0.989,0.02,0.024,0.016,0.024,0.02,0.003,0.003,M1,172775169,659.288,52.898,28.423,652.43,1893.857
+M3,0.826,0.84,0.805,0.846,0.822,0.914,0.917,0.021,0.018,0.029,0.016,0.023,0.018,0.019,M3,2972913,11.538,8.623,2539.814,15.068,250.531
+M4,0.829,0.844,0.812,0.847,0.826,0.917,0.921,0.017,0.021,0.029,0.025,0.019,0.017,0.016,M4,2972913,11.538,8.631,1668.439,12.633,268.906

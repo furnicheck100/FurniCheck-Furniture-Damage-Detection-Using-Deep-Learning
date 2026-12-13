@@ -1,0 +1,4 @@
+model,accuracy,precision,recall,specificity,f1,coverage,rejection_rate,accepted,rejected
+M4 (uncalibrated),0.8333,0.8136,0.8649,0.8018,0.8384,1.0,0.0,222,0
+"M5 (selected threshold, no rejection)",0.8243,0.8,0.8649,0.7838,0.8312,1.0,0.0,222,0
+M5 (uncertainty-aware rejection),0.8765,0.8762,0.92,0.8143,0.8976,0.7658,0.2342,170,52

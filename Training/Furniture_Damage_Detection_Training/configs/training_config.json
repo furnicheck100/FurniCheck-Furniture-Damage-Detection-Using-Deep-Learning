@@ -1,0 +1,253 @@
+{
+  "seed": 42,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "dino_ckpt": "facebook/dinov2-base",
+  "clip_ckpt": "openai/clip-vit-base-patch16",
+  "clip_res": 224,
+  "resolutions": [
+    224,
+    448
+  ],
+  "representations": [
+    "cls",
+    "mean",
+    "both"
+  ],
+  "extract_batch": {
+    "dino_224": 64,
+    "dino_448": 16,
+    "clip_224": 64
+  },
+  "init_C": [
+    0.001,
+    0.01,
+    0.1
+  ],
+  "C_grid": [
+    1e-05,
+    0.0001,
+    0.001,
+    0.01,
+    0.1,
+    1,
+    10
+  ],
+  "max_C_extensions": 2,
+  "class_weights": [
+    null,
+    "balanced"
+  ],
+  "lr_max_iter": 5000,
+  "verify_min_gain": 0.002,
+  "fusion": {
+    "proj_dim": 64,
+    "dropout": 0.0,
+    "lr": 0.0001,
+    "max_epochs": 30,
+    "patience": 5,
+    "batch_size": 32,
+    "holdout": 0.15,
+    "wd_grid": [
+      0.001,
+      0.01,
+      0.1
+    ],
+    "optimizer": "Adam",
+    "wd": 0.0001
+  },
+  "kd": {
+    "T": 3.0,
+    "alpha": 0.5,
+    "lr": 1e-05,
+    "wd": 0.0,
+    "max_epochs": 25,
+    "patience": 5,
+    "batch_size": 16,
+    "grid": [
+      [
+        1.0,
+        0.3
+      ],
+      [
+        1.0,
+        0.5
+      ],
+      [
+        1.0,
+        0.7
+      ],
+      [
+        2.0,
+        0.3
+      ],
+      [
+        2.0,
+        0.5
+      ],
+      [
+        2.0,
+        0.7
+      ],
+      [
+        3.0,
+        0.3
+      ],
+      [
+        3.0,
+        0.5
+      ],
+      [
+        3.0,
+        0.7
+      ],
+      [
+        5.0,
+        0.3
+      ],
+      [
+        5.0,
+        0.5
+      ],
+      [
+        5.0,
+        0.7
+      ]
+    ],
+    "dropout": 0.0,
+    "optimizer": "Adam",
+    "fine_tune": "head",
+    "flip_prob": 0.0
+  },
+  "deploy_auroc_tolerance": 0.01,
+  "calib_bins": 10,
+  "cost_fn": 5.0,
+  "cost_fp": 2.0,
+  "cost_reject": 1.0,
+  "min_coverage": 0.7,
+  "threshold_step": 0.01,
+  "clf_threshold": 0.5,
+  "n_boot": 2000,
+  "bench": {
+    "warmup": 10,
+    "repeats": 50,
+    "cpu_repeats": 5,
+    "batch_large": 32
+  },
+  "recall_tolerance": 0.03,
+  "code_version": "staged_optimization_vs_local_v1",
+  "lr_solver": "lbfgs",
+  "lr_tol": 0.0001,
+  "student_dropout": 0.2,
+  "optimizer": "AdamW",
+  "early_stop_min_delta": 1e-05,
+  "diagnostic": {
+    "subset_per_class": 16,
+    "weak_C": 10000.0,
+    "iteration_budgets": [
+      1,
+      2,
+      5,
+      10,
+      20,
+      50,
+      100,
+      200
+    ]
+  },
+  "extended_bench": {
+    "gpu_repeats": 10,
+    "gpu_warmup": 3,
+    "cpu_repeats": 3,
+    "cpu_warmup": 1,
+    "batches": [
+      1,
+      32
+    ]
+  },
+  "search_space": {
+    "fusion": {
+      "proj_dim": [
+        64,
+        128,
+        256
+      ],
+      "dropout": [
+        0.0,
+        0.2,
+        0.4
+      ],
+      "lr": [
+        0.0001,
+        0.001,
+        0.003
+      ],
+      "wd": [
+        0.0001,
+        0.001,
+        0.01
+      ],
+      "batch_size": [
+        32,
+        64,
+        128
+      ],
+      "optimizer": [
+        "Adam",
+        "AdamW",
+        "SGD"
+      ]
+    },
+    "student": {
+      "lr": [
+        1e-05,
+        0.0001,
+        0.001
+      ],
+      "dropout": [
+        0.0,
+        0.2,
+        0.4
+      ],
+      "wd": [
+        0.0,
+        0.001,
+        0.01
+      ],
+      "batch_size": [
+        16,
+        32,
+        64
+      ],
+      "optimizer": [
+        "Adam",
+        "AdamW",
+        "SGD"
+      ],
+      "fine_tune": [
+        "head",
+        "full"
+      ],
+      "flip_prob": [
+        0.0,
+        0.5
+      ]
+    },
+    "distillation": {
+      "T": [
+        1.0,
+        2.0,
+        3.0,
+        5.0
+      ],
+      "alpha": [
+        0.3,
+        0.5,
+        0.7
+      ]
+    }
+  }
+}

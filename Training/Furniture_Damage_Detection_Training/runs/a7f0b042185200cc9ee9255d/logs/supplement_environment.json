@@ -1,0 +1,8 @@
+{
+  "python": "3.11.9",
+  "torch": "2.11.0+cu128",
+  "torchvision": "0.26.0+cu128",
+  "transformers": "5.27.0",
+  "sklearn": "1.9.1",
+  "lock": "9dbac75c19272febf67524f051a46c59e7c03ab1c43be4aac93dc56e39041d8d"
+}

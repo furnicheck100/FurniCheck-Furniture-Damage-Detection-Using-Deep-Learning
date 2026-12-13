@@ -1,0 +1,4 @@
+model,selected_as_teacher,dev_auroc
+M0,False,0.9811
+M1,True,0.9876
+M2,False,0.9867
