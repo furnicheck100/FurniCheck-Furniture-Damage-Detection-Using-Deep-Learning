@@ -68,13 +68,13 @@ The dataset contains 1,500 manually collected and labeled furniture images cover
 ### Dataset Distribution
 
 <p align="center">
-  <img src="fugers/preprocessing/fig01_dataset_overview.png" alt="Dataset Distribution" width="90%">
+  <img src="FurniCheck_photos/fig01_dataset_overview.png" alt="Dataset Distribution" width="90%">
 </p>
 
 ### Dataset Samples
 
 <p align="center">
-  <img src="fugers/preprocessing/fig03_samples.png" alt="Furniture Dataset Samples" width="95%">
+  <img src="FurniCheck_photos/fig03_samples.png" alt="Furniture Dataset Samples" width="95%">
 </p>
 
 ### Data Preprocessing
@@ -97,7 +97,7 @@ The preprocessing pipeline includes:
 | **Total** | **1,500** |
 
 <p align="center">
-  <img src="fugers/preprocessing/fig06_preprocessing_preview.png" alt="Data Preprocessing Examples" width="95%">
+  <img src="FurniCheck_photos/fig06_preprocessing_preview.png" alt="Data Preprocessing Examples" width="95%">
 </p>
 
 ## Methodology
@@ -150,25 +150,25 @@ The selected training objective combines 30% original-label loss with 70% refere
 Lightweight predictive results represent three-seed averages. CPU latency represents prepared-tensor inference rather than complete application response time.
 
 <p align="center">
-  <img src="fugers/train/fig13_model_performance_comparison.png" alt="Model Performance Comparison" width="95%">
+  <img src="FurniCheck_photos/fig13_model_performance_comparison.png" alt="Model Performance Comparison" width="95%">
 </p>
 
 ### Confusion Matrices
 
 <p align="center">
-  <img src="fugers/train/fig11_confusion_matrices.png" alt="Confusion Matrices" width="95%">
+  <img src="FurniCheck_photos/fig11_confusion_matrices.png" alt="Confusion Matrices" width="95%">
 </p>
 
 ### ROC and Precision-Recall Curves
 
 <p align="center">
-  <img src="fugers/train/fig12_roc_pr_curves.png" alt="ROC and Precision-Recall Curves" width="95%">
+  <img src="FurniCheck_photos/fig12_roc_pr_curves.png" alt="ROC and Precision-Recall Curves" width="95%">
 </p>
 
 ### Training and Validation Performance
 
 <p align="center">
-  <img src="fugers/train/student_training_validation_loss.png" alt="Training and Validation Loss" width="95%">
+  <img src="FurniCheck_photos/student_training_validation_loss.png" alt="Training and Validation Loss" width="95%">
 </p>
 
 ### Knowledge Distillation Ablation
@@ -193,7 +193,7 @@ Compared with the combined reference architecture, the proposed lightweight mode
 - Approximately 6 times faster GPU inference.
 
 <p align="center">
-  <img src="fugers/train/fig06_model_size_and_latency.png" alt="Model Size and Inference Latency" width="95%">
+  <img src="FurniCheck_photos/fig06_model_size_and_latency.png" alt="Model Size and Inference Latency" width="95%">
 </p>
 
 ### Uncertainty-Aware Classification
@@ -211,13 +211,13 @@ Instead of forcing a prediction for every photograph, FurniCheck refers ambiguou
 | False alarms | 24 | 13 |
 
 <p align="center">
-  <img src="fugers/train/fig10_risk_coverage_test.png" alt="Risk-Coverage Analysis" width="85%">
+  <img src="FurniCheck_photos/fig10_risk_coverage_test.png" alt="Risk-Coverage Analysis" width="85%">
 </p>
 
 ### Category-Specific Performance
 
 <p align="center">
-  <img src="fugers/train/fig14_per_category_performance.png" alt="Category-Specific Performance" width="95%">
+  <img src="FurniCheck_photos/fig14_per_category_performance.png" alt="Category-Specific Performance" width="95%">
 </p>
 
 > Figure identifiers follow the original experimental notebooks. Notebook M4 corresponds to the proposed M2 model in the research paper.
@@ -244,16 +244,11 @@ FurniCheck integrates the trained lightweight model into a functional web applic
 ### Application Interface
 
 <p align="center">
-  <img src="FurniCheck_photos/11.png" width="18%">
-  <img src="FurniCheck_photos/22.png" width="18%">
-  <img src="FurniCheck_photos/33.png" width="18%">
-  <img src="FurniCheck_photos/44.png" width="18%">
-  <img src="FurniCheck_photos/55.png" width="18%">
-</p>
-
-<p align="center">
-  <em>FurniCheck mobile interface showcasing furniture inspection,
-  photograph upload, condition assessment, and inspection history.</em>
+  <img src="FurniCheck_photos/11.png" alt="Furniture Inspection Interface" width="18%">
+  <img src="FurniCheck_photos/22.png" alt="Photograph Upload" width="18%">
+  <img src="FurniCheck_photos/33.png" alt="Furniture Assessment" width="18%">
+  <img src="FurniCheck_photos/44.png" alt="Condition Assessment Result" width="18%">
+  <img src="FurniCheck_photos/55.png" alt="Inspection History" width="18%">
 </p>
 
 <p align="center">
