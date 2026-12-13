@@ -1,6 +1,6 @@
 
 <p align="center">
-  <img src="logo.png" alt="FurniCheck Logo" width="300">
+  <img src="logo.jpg" alt="FurniCheck Logo" width="300">
 </p>
 
 <h1 align="center">FurniCheck</h1>
