@@ -1,0 +1,125 @@
+{
+  "small_lock_sha256": "d1cefbb8096831b60b18781b5837a5180cba5a8480dd1baddaa55afdd92bccde",
+  "model_configurations": {
+    "DINOv2_Base": {
+      "model_kind": "lr",
+      "teacher": {
+        "res": 448,
+        "rep": "both",
+        "use_clip": false,
+        "artifact": "models/M0_lr.joblib",
+        "dino_ckpt": "facebook/dinov2-base",
+        "clip_ckpt": "openai/clip-vit-base-patch16"
+      }
+    },
+    "DINOv2_Small": {
+      "model_kind": "lr",
+      "teacher": {
+        "res": 448,
+        "rep": "both",
+        "use_clip": false,
+        "artifact": "D:\\FurniCheck_Comment7_DINOv2_Small\\small_lr.joblib",
+        "dino_ckpt": "D:\\FurniCheck_Comment7_DINOv2_Small\\small_backbone",
+        "clip_ckpt": "openai/clip-vit-base-patch16"
+      }
+    },
+    "Full_noKD": {
+      "model_kind": "student",
+      "student": {
+        "weights": "D:\\FurniCheck_Comment7_FineTuning\\models\\final_Full_noKD_seed42.pt"
+      }
+    },
+    "Full_KD": {
+      "model_kind": "student",
+      "student": {
+        "weights": "D:\\FurniCheck_Comment7_FineTuning\\models\\final_Full_KD_seed42.pt"
+      }
+    }
+  },
+  "artifact_hashes": {
+    "DINOv2_Base": "5322ada987604cf24df696ec230c3c8688a5a3c748e70cff952bebb4e0a4b360",
+    "DINOv2_Small": "483ca1702b6014808ffd22165e90f94e7f086ebfcb164ba1ac16bec09bd40d32",
+    "DINOv2_Small_backbone": {
+      "config.json": "d95f16dffa2006034f39e3191c71dbf36635d2e4f95857b1c0887abd75fb7a95",
+      "model.safetensors": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1"
+    },
+    "Full_noKD": "faa31625b056d6acfbb7ed58f6d546f8d04a12bc34f0209e37f34a1e018214b3",
+    "Full_KD": "0b70d9a3039c8d5cb151d1ab7e597ff5ee9bc863ac882896ac1d49b888b7b8e1"
+  },
+  "small_total_params": 22057345,
+  "sessions": 10,
+  "warmups_per_model_session": 30,
+  "timed_calls_per_model_session": 100,
+  "threads": 4,
+  "interop_threads": 1,
+  "orders": [
+    [
+      "DINOv2_Base",
+      "Full_noKD",
+      "DINOv2_Small",
+      "Full_KD"
+    ],
+    [
+      "Full_KD",
+      "DINOv2_Base",
+      "Full_noKD",
+      "DINOv2_Small"
+    ],
+    [
+      "Full_noKD",
+      "DINOv2_Small",
+      "Full_KD",
+      "DINOv2_Base"
+    ],
+    [
+      "DINOv2_Small",
+      "Full_KD",
+      "DINOv2_Base",
+      "Full_noKD"
+    ],
+    [
+      "Full_KD",
+      "Full_noKD",
+      "DINOv2_Base",
+      "DINOv2_Small"
+    ],
+    [
+      "Full_noKD",
+      "DINOv2_Base",
+      "DINOv2_Small",
+      "Full_KD"
+    ],
+    [
+      "DINOv2_Small",
+      "Full_KD",
+      "Full_noKD",
+      "DINOv2_Base"
+    ],
+    [
+      "DINOv2_Base",
+      "DINOv2_Small",
+      "Full_KD",
+      "Full_noKD"
+    ],
+    [
+      "Full_noKD",
+      "Full_KD",
+      "DINOv2_Base",
+      "DINOv2_Small"
+    ],
+    [
+      "DINOv2_Base",
+      "DINOv2_Small",
+      "Full_noKD",
+      "Full_KD"
+    ]
+  ],
+  "photo_id": "img_005b7b36f63ed93c",
+  "photo_hashes": {
+    "224": "58bacd8613a253efd7ba2ed16c22874ba48c67557cba6af2c7e94a5fd52d59b5",
+    "448": "cf640b369dcd4d45039a7ff85ca04cb655e927428611efa6c5124897f0fee604"
+  },
+  "scope": "Original prepared uint8 batch-one tensors to raw logits; excludes model loading, decoding, preprocessing, calibration and application overhead.",
+  "summary": "Median of ten independent process session medians, Q1/Q3 and IQR; near-balanced model order.",
+  "student_checkpoint_selection": "Seed 42 fixed, independent of test results."
+}

@@ -1,0 +1,12 @@
+{
+  "encoder_parameters": 22056576,
+  "lr_parameters": 769,
+  "total_parameters": 22057345,
+  "trainable_fitted_coefficients": 769,
+  "estimated_fp32_parameter_mib": 84.14209365844727,
+  "size_note": "FP32 parameter-only estimate, excludes scaler, buffers and serialization overhead.",
+  "original_notebook_serialized_size_mib": 84.24009895324707,
+  "backbone_serialized_bytes": 88250906,
+  "lr_serialized_bytes": 22877,
+  "lr_feature_dim": 768
+}

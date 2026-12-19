@@ -1,0 +1,17 @@
+{
+  "python": "3.11.9",
+  "torch": "2.11.0+cu128",
+  "torchvision": "0.26.0+cu128",
+  "transformers": "5.27.0",
+  "numpy": "2.4.6",
+  "sklearn": "1.9.1",
+  "joblib": "1.6.0",
+  "pillow": "13.0.0",
+  "device": "cpu",
+  "cpu": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel",
+  "processor_identifier": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel",
+  "logical_cpus": 16,
+  "platform": "Windows-10-10.0.26300-SP0",
+  "threads": 4,
+  "interop_threads": 1
+}

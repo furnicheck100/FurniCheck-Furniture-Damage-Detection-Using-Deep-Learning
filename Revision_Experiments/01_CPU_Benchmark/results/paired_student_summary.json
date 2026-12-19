@@ -1,0 +1,8 @@
+{
+  "m4_minus_m3_median_ms": -0.07322499999999987,
+  "q1_ms": -0.17957499999999937,
+  "q3_ms": 0.211174999999999,
+  "iqr_ms": 0.3907499999999984,
+  "teacher_M1_to_student_M4_speedup_ratio": 67.27435110117524,
+  "note": "Descriptive variability only; no claim that KD changed architecture or CPU speed."
+}

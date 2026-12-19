@@ -1,0 +1,23 @@
+{
+  "machine": "[hostname omitted]",
+  "os": "Windows-10-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel",
+  "cpu_identifier": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel",
+  "logical_cpus": 16,
+  "python": "3.11.9",
+  "python_executable": "D:\\FurniCheck_Benchmark_Env\\Scripts\\python.exe",
+  "torch": "2.11.0+cu128",
+  "torchvision": "0.26.0+cu128",
+  "transformers": "5.27.0",
+  "sklearn": "1.9.1",
+  "joblib": "1.6.0",
+  "numpy": "2.4.6",
+  "device": "cpu",
+  "torch_threads": 4,
+  "torch_interop_threads": 1,
+  "batch_size": 1,
+  "input_dtype": "uint8",
+  "model_dtype": "float32 (original LR path retained)",
+  "scope": "original FurniturePredictor.logits_from_tensors; prepared image to raw logits",
+  "excluded": "model loading, image decoding/resizing, input preparation, calibration, referral and web overhead"
+}

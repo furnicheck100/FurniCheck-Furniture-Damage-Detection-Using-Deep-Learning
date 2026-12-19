@@ -1,0 +1,47 @@
+{
+  "protocol_sha256": "b5c3b7453e3bb0fbcacf3f8e18da715d3b8d6db74c4a25cfe04b0e9e780c1b5a",
+  "selected": {
+    "res": 448,
+    "rep": "both",
+    "C": 0.01,
+    "class_weight": "none",
+    "auroc_mean": 0.97161777729956,
+    "auroc_fold_sd": 0.009408906208678989,
+    "accuracy_mean": 0.9092771146561281,
+    "accuracy_fold_sd": 0.015520101103932139,
+    "f1_mean": 0.907327499580479,
+    "f1_fold_sd": 0.016225311979690123,
+    "recall_mean": 0.8876248027136142,
+    "recall_fold_sd": 0.02909532869650514,
+    "precision_mean": 0.928835163456824,
+    "precision_fold_sd": 0.025864530279119523,
+    "specificity_mean": 0.9310337070874862,
+    "specificity_fold_sd": 0.027506991234758565,
+    "ap_mean": 0.9734453598191498,
+    "ap_fold_sd": 0.011576780636212376,
+    "selected": true
+  },
+  "backbone_state_sha256": "c7425684d16f997a6dd9da2ac03162cfbaab445c406a21fe4554f991f6606e68",
+  "backbone_files_sha256": {
+    "config.json": "d95f16dffa2006034f39e3191c71dbf36635d2e4f95857b1c0887abd75fb7a95",
+    "model.safetensors": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1"
+  },
+  "lr_sha256": "483ca1702b6014808ffd22165e90f94e7f086ebfcb164ba1ac16bec09bd40d32",
+  "development_oof_sha256": "ae2481534482a059be62dde1ad0ad0e588363b96ef0c94d798e0b5a74decc225",
+  "development_grid_sha256": "7c45cbca503c905c1b4b70f8be5de9a78331a9e48cc86650027d66a84f37def7",
+  "development_count": 1278,
+  "test_not_evaluated_when_locked": true,
+  "model_cost": {
+    "encoder_parameters": 22056576,
+    "lr_parameters": 769,
+    "total_parameters": 22057345,
+    "trainable_fitted_coefficients": 769,
+    "estimated_fp32_parameter_mib": 84.14209365844727,
+    "size_note": "FP32 parameter-only estimate, excludes scaler, buffers and serialization overhead.",
+    "original_notebook_serialized_size_mib": 84.24009895324707,
+    "backbone_serialized_bytes": 88250906,
+    "lr_serialized_bytes": 22877,
+    "lr_feature_dim": 768
+  },
+  "lock_sha256": "d1cefbb8096831b60b18781b5837a5180cba5a8480dd1baddaa55afdd92bccde"
+}

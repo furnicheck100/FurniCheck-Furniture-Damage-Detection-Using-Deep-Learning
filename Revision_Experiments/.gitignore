@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+*.pt
+*.pth
+*.safetensors
+*.joblib
+local_photo_cards/
+local_*.png
+
+# Do not put source photo collections or secrets in the public supplement.
+*.zip
+*.jpg
+*.jpeg
+*.webp
+*.heic
+*.tiff
+*.onnx
+*.npz
+*.pkl
+*.pem
+*.key
+*credentials*.json
+*service-account*.json
+regenerated/

@@ -1,0 +1,5 @@
+model,description,auroc_mean,auroc_std,auroc_seed_std,f1_mean,recall_mean,precision_mean,accuracy_mean,ap_mean
+M0,DINOv2 + LR,0.9811,0.0076,NaN,0.9353,0.9234,0.9479,0.9358,0.9834
+M1,DINOv2 + CLIP concat + LR,0.9876,0.0034,NaN,0.9473,0.939,0.9557,0.9476,0.9892
+M2,DINOv2 + CLIP learnable fusion (adaptive gate)...,0.9867,0.0038,0.0009,0.9409,0.9349,0.9473,0.941,0.988
+M2-static,"control: same module, learned global weights, ...",0.9868,0.0034,0.0009,0.9421,0.9282,0.9566,0.9429,0.988

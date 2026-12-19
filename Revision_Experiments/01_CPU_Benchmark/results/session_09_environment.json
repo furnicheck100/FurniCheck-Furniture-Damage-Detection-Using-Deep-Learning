@@ -1,0 +1,43 @@
+{
+  "environment": {
+    "machine": "[hostname omitted]",
+    "os": "Windows-10-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel",
+    "cpu_identifier": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel",
+    "logical_cpus": 16,
+    "python": "3.11.9",
+    "python_executable": "D:\\FurniCheck_Benchmark_Env\\Scripts\\python.exe",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "transformers": "5.27.0",
+    "sklearn": "1.9.1",
+    "joblib": "1.6.0",
+    "numpy": "2.4.6",
+    "device": "cpu",
+    "torch_threads": 4,
+    "torch_interop_threads": 1,
+    "batch_size": 1,
+    "input_dtype": "uint8",
+    "model_dtype": "float32 (original LR path retained)",
+    "scope": "original FurniturePredictor.logits_from_tensors; prepared image to raw logits",
+    "excluded": "model loading, image decoding/resizing, input preparation, calibration, referral and web overhead"
+  },
+  "input": {
+    "source": "D:\\Furniture_Damage_Detection_Preprocessed",
+    "kind": "original_first_development_photo",
+    "image_id": "img_005b7b36f63ed93c",
+    "split": "train",
+    "sha256_prepared": {
+      "224": "58bacd8613a253efd7ba2ed16c22874ba48c67557cba6af2c7e94a5fd52d59b5",
+      "448": "cf640b369dcd4d45039a7ff85ca04cb655e927428611efa6c5124897f0fee604"
+    }
+  },
+  "M3_M4_architecture_equal": true,
+  "order": [
+    "M4",
+    "M3",
+    "M1",
+    "M2",
+    "M0"
+  ]
+}

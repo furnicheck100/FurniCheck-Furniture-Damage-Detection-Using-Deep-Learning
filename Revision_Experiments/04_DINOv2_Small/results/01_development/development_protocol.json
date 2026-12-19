@@ -1,0 +1,73 @@
+{
+  "protocol": {
+    "version": "comment7_dinov2_small_v1",
+    "checkpoint": "facebook/dinov2-small",
+    "frozen_encoder": true,
+    "resolutions": [
+      224,
+      448
+    ],
+    "representations": [
+      "cls",
+      "mean",
+      "both"
+    ],
+    "C_grid": [
+      1e-05,
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "class_weights": [
+      null,
+      "balanced"
+    ],
+    "selection": "Maximum mean AUROC across the original five development folds. Candidates within 0.0001 of best: smaller resolution, single-token representation first (cls before mean), smaller C, unweighted first.",
+    "solver": "lbfgs",
+    "max_iter": 5000,
+    "tol": 0.0001,
+    "feature_scaler": "StandardScaler, fit on each training fold only",
+    "threshold": 0.5,
+    "bootstrap_replicates": 2000,
+    "bootstrap_seed": 42,
+    "bootstrap": "Stratified paired image bootstrap by category and condition, conditional on selected fitted models",
+    "refit": "Single deterministic LR fit on all 1278 development images",
+    "test_scope": "Historical reserved test 222 images; prior exposure means exploratory follow-up, not independent confirmation.",
+    "precision": "FP32 GPU feature extraction, original prepared 224/448; cuDNN TF32 enabled, matmul TF32 disabled",
+    "script_sha256": "bda671061b83500bbcabd194f8ffa4a21b99fe7c93b6095671d6f5303374a5c8",
+    "original_lock_sha256": "9dbac75c19272febf67524f051a46c59e7c03ab1c43be4aac93dc56e39041d8d",
+    "original_inference_sha256": "6958c6aeb3b3381ed4688c2bdb9a3dfe164198952440bd682716132032184716",
+    "dataset": {
+      "metadata_sha256": "357d7cc7a17451b31054e6cf19e9fccabb676e9cbdbcfd019c0bf01575b0c9de",
+      "preprocessing_config_sha256": "bff4f75c9cef2d1c41246b1e496bcd7a875a1ddea56559a3d0c96728c72be8e9",
+      "image_ids_sha256": "521633ce66d969e5b3f2422934b13e3a298eb312bfccc55bc3376dfd43820a57"
+    },
+    "environment": {
+      "python": "3.11.9",
+      "torch": "2.11.0+cu128",
+      "torchvision": "0.26.0+cu128",
+      "transformers": "5.27.0",
+      "numpy": "2.4.6",
+      "sklearn": "1.9.1",
+      "joblib": "1.6.0",
+      "pillow": "13.0.0",
+      "device": "cuda",
+      "cpu": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel",
+      "processor_identifier": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel",
+      "logical_cpus": 16,
+      "platform": "Windows-10-10.0.26300-SP0",
+      "threads": 1,
+      "interop_threads": 1,
+      "gpu": "NVIDIA GeForce RTX 3060 Ti",
+      "cuda": "12.8",
+      "cudnn": 91900
+    },
+    "backbone_state_sha256": "c7425684d16f997a6dd9da2ac03162cfbaab445c406a21fe4554f991f6606e68",
+    "backbone_source_commit": null,
+    "encoder_parameters": 22056576
+  },
+  "protocol_sha256": "b5c3b7453e3bb0fbcacf3f8e18da715d3b8d6db74c4a25cfe04b0e9e780c1b5a"
+}

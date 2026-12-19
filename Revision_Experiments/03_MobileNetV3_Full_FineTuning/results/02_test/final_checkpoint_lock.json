@@ -1,0 +1,128 @@
+{
+  "protocol_sha256": "d4291e6a98a468573e65273e28fcf6787382e89a68b2f0cdc89e2c790f85fe3a",
+  "final_models": [
+    {
+      "model": "Full_noKD",
+      "seed": 42,
+      "epochs": 3,
+      "file": "models/final_Full_noKD_seed42.pt",
+      "sha256": "faa31625b056d6acfbb7ed58f6d546f8d04a12bc34f0209e37f34a1e018214b3",
+      "total_params": 2972913,
+      "trainable_params": 2972913,
+      "initial_state_sha256": "7eeb5102206625e2989f1910ec21be99d9b8bb019c33c1c40bc85cac982eeab1",
+      "trained_state_sha256": "10602653b00584bc6fd174ea460fd096f96dba63ff5f98197830b402b85ac64e",
+      "changed_backbone_parameter_tensors": 170,
+      "backbone_parameter_tensors": 170,
+      "state_tensor_bytes": 11989644
+    },
+    {
+      "model": "Full_KD",
+      "seed": 42,
+      "epochs": 8,
+      "file": "models/final_Full_KD_seed42.pt",
+      "sha256": "0b70d9a3039c8d5cb151d1ab7e597ff5ee9bc863ac882896ac1d49b888b7b8e1",
+      "total_params": 2972913,
+      "trainable_params": 2972913,
+      "initial_state_sha256": "7eeb5102206625e2989f1910ec21be99d9b8bb019c33c1c40bc85cac982eeab1",
+      "trained_state_sha256": "f69a40f6694418dcc4332779200b30b4b25cdb54ef4e931e8c54e157ab5c1959",
+      "changed_backbone_parameter_tensors": 170,
+      "backbone_parameter_tensors": 170,
+      "state_tensor_bytes": 11989644
+    },
+    {
+      "model": "Full_noKD",
+      "seed": 43,
+      "epochs": 4,
+      "file": "models/final_Full_noKD_seed43.pt",
+      "sha256": "b4e04fbcb3306cda31322c696a7bce2a191be7ebc484bd52cb31d195763340d6",
+      "total_params": 2972913,
+      "trainable_params": 2972913,
+      "initial_state_sha256": "38a657bd3e3411a9246512ccadfeb8e0885d6dd00188cc047a03b0021f344721",
+      "trained_state_sha256": "7669a70b11105ef22adb543de2679813166ac6783474a2ae5d241dc262001eb9",
+      "changed_backbone_parameter_tensors": 170,
+      "backbone_parameter_tensors": 170,
+      "state_tensor_bytes": 11989644
+    },
+    {
+      "model": "Full_KD",
+      "seed": 43,
+      "epochs": 24,
+      "file": "models/final_Full_KD_seed43.pt",
+      "sha256": "c34df29d1e8764b26b96784b50a4c47bf6303479a9aaa5897bc56dd28065d3a1",
+      "total_params": 2972913,
+      "trainable_params": 2972913,
+      "initial_state_sha256": "38a657bd3e3411a9246512ccadfeb8e0885d6dd00188cc047a03b0021f344721",
+      "trained_state_sha256": "ab8983a257456a4eae69f3cab66f0387fcaa1565cb98a24ade06788473781437",
+      "changed_backbone_parameter_tensors": 170,
+      "backbone_parameter_tensors": 170,
+      "state_tensor_bytes": 11989644
+    },
+    {
+      "model": "Full_noKD",
+      "seed": 44,
+      "epochs": 2,
+      "file": "models/final_Full_noKD_seed44.pt",
+      "sha256": "86a9bbfd20b1f91069543f0c53a460800d5f4a259810173133a3f8b76b56f5f1",
+      "total_params": 2972913,
+      "trainable_params": 2972913,
+      "initial_state_sha256": "3cdec74292be6ce31c931e32d70ec143e3d6a5d98f8f11f266066ebe4da28ef4",
+      "trained_state_sha256": "462952035b695a684202fc9ea6acf513f43c6ca000ba5921bd8a8dc1affe0e55",
+      "changed_backbone_parameter_tensors": 170,
+      "backbone_parameter_tensors": 170,
+      "state_tensor_bytes": 11989644
+    },
+    {
+      "model": "Full_KD",
+      "seed": 44,
+      "epochs": 14,
+      "file": "models/final_Full_KD_seed44.pt",
+      "sha256": "81327189df67384961a324d911cac9840341102a48a8da56cb9a2531633c9812",
+      "total_params": 2972913,
+      "trainable_params": 2972913,
+      "initial_state_sha256": "3cdec74292be6ce31c931e32d70ec143e3d6a5d98f8f11f266066ebe4da28ef4",
+      "trained_state_sha256": "99f729314e225fc14db083ccc43fdbc4d4035d999ec1377692e3a4878e30862a",
+      "changed_backbone_parameter_tensors": 170,
+      "backbone_parameter_tensors": 170,
+      "state_tensor_bytes": 11989644
+    }
+  ],
+  "early_models": [
+    {
+      "model": "Full_noKD",
+      "seed": 42,
+      "file": "models/early_Full_noKD_seed42.pt",
+      "sha256": "2783532692d46f102e90ebe369e60d28ee3af9893574f551efc261fc3a982d9e"
+    },
+    {
+      "model": "Full_noKD",
+      "seed": 43,
+      "file": "models/early_Full_noKD_seed43.pt",
+      "sha256": "bd2aa865305b54a0ac401983f15e750a48f227662a5282b81506ae69f4f237b1"
+    },
+    {
+      "model": "Full_noKD",
+      "seed": 44,
+      "file": "models/early_Full_noKD_seed44.pt",
+      "sha256": "a4281db60a1483e1c2aafdeace83d6ddcab4455cf9f37a194e74ab45e89faa5b"
+    },
+    {
+      "model": "Full_KD",
+      "seed": 42,
+      "file": "models/early_Full_KD_seed42.pt",
+      "sha256": "5a229d69d31a61737f5008b802e22fbf5d2b04d13c5e6314e8c19ccf878da782"
+    },
+    {
+      "model": "Full_KD",
+      "seed": 43,
+      "file": "models/early_Full_KD_seed43.pt",
+      "sha256": "56eeb36b307a613751feac62820ef8b23ce43b59dcedda9e4e2701fc09d58117"
+    },
+    {
+      "model": "Full_KD",
+      "seed": 44,
+      "file": "models/early_Full_KD_seed44.pt",
+      "sha256": "41313b9550be7c9449e34c2c85a621f5632d0d41010b0c122cecb3564c733910"
+    }
+  ],
+  "test_not_evaluated_when_locked": true
+}

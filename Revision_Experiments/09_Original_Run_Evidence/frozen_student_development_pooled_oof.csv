@@ -1,0 +1,2 @@
+comparison,delta_auroc,ci95_low,ci95_high,share_resamples_leq_0
+M4 - M3,0.002825,-0.00066,0.006296,0.052

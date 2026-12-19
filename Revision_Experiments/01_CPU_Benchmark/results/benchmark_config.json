@@ -1,0 +1,94 @@
+{
+  "training_root": "D:\\Furniture_Damage_Detection_Training\\runs\\a7f0b042185200cc9ee9255d",
+  "lock_sha256": "9dbac75c19272febf67524f051a46c59e7c03ab1c43be4aac93dc56e39041d8d",
+  "model_configurations": {
+    "M0": {
+      "model_kind": "lr",
+      "teacher": {
+        "res": 448,
+        "rep": "both",
+        "use_clip": false,
+        "artifact": "models/M0_lr.joblib",
+        "dino_ckpt": "facebook/dinov2-base",
+        "clip_ckpt": "openai/clip-vit-base-patch16"
+      }
+    },
+    "M1": {
+      "model_kind": "lr",
+      "teacher": {
+        "res": 448,
+        "rep": "both",
+        "use_clip": true,
+        "artifact": "models/M1_lr.joblib",
+        "dino_ckpt": "facebook/dinov2-base",
+        "clip_ckpt": "openai/clip-vit-base-patch16"
+      }
+    },
+    "M2": {
+      "model_kind": "fusion",
+      "teacher": {
+        "res": 448,
+        "rep": "both",
+        "use_clip": true,
+        "artifact": "models/M2_fusion.pt",
+        "dino_ckpt": "facebook/dinov2-base",
+        "clip_ckpt": "openai/clip-vit-base-patch16"
+      }
+    },
+    "M3": {
+      "model_kind": "student",
+      "student": {
+        "weights": "models/students/M3_seed42.pt"
+      }
+    },
+    "M4": {
+      "model_kind": "student",
+      "student": {
+        "weights": "models/students/M4_T1_a0.3_seed42.pt"
+      }
+    }
+  },
+  "verified_artifacts": {
+    "M0": {
+      "artifact": "models/M0_lr.joblib",
+      "sha256": "5322ada987604cf24df696ec230c3c8688a5a3c748e70cff952bebb4e0a4b360"
+    },
+    "M1": {
+      "artifact": "models/M1_lr.joblib",
+      "sha256": "9e3dacf69e50355a7275a8f6d68086ceb28f52c365a280164b12aa49d875913b"
+    },
+    "M2": {
+      "artifact": "models/M2_fusion.pt",
+      "sha256": "b191a065ea4ab7ed4842255b0b7dad1cf99cdc83a3b962e7f576da683d4c0790"
+    },
+    "M3": {
+      "artifact": "models/students/M3_seed42.pt",
+      "sha256": "388ed0f7beb658711a7eb6333c07bb328655e315557e85ec88353fca94ac0893"
+    },
+    "M4": {
+      "artifact": "models/students/M4_T1_a0.3_seed42.pt",
+      "sha256": "32a7df283f480abfaa0b8187f70c23b8f64c509b0c62d24eb0f43387d5815b2a"
+    }
+  },
+  "session_count": 10,
+  "warmup_calls": 30,
+  "extra_verification_calls_before_warmup": 1,
+  "timed_runs_per_model_per_session": 100,
+  "threads": 4,
+  "torch_interop_threads": 1,
+  "order_seed": 42,
+  "pause_seconds_between_models_and_sessions": 2.0,
+  "input": {
+    "source": "D:\\Furniture_Damage_Detection_Preprocessed",
+    "kind": "original_first_development_photo",
+    "image_id": "img_005b7b36f63ed93c",
+    "split": "train",
+    "sha256_prepared": {
+      "224": "58bacd8613a253efd7ba2ed16c22874ba48c67557cba6af2c7e94a5fd52d59b5",
+      "448": "cf640b369dcd4d45039a7ff85ca04cb655e927428611efa6c5124897f0fee604"
+    }
+  },
+  "offline_backbone_loading": true,
+  "inference_path": "FurniturePredictor.logits_from_tensors (Section 8 original path)",
+  "summary_definition": "median of per-session medians; Q1/Q3 linear interpolated percentiles across session medians; IQR=Q3-Q1"
+}

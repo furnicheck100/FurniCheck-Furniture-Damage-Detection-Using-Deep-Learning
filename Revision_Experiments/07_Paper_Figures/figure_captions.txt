@@ -1,0 +1,7 @@
+Figure 2. Controlled student training and referral. M1 supplies cross-fitted probabilities to M4 and M7 during training only. M3 and M6 use ground-truth labels alone. M5 referral is evaluated on M4, not M7.
+
+Figure 3. Reserved-test confusion matrices for M0–M8 (rows: actual; columns: predicted). M0–M4 and M6–M8 use a 0.50 threshold. M3/M4/M6/M7 show seed 42, M2 the selected checkpoint, and M5 is M4 with referral. All panels contain 222 images.
+
+Figure 4. Training histories for the controlled MobileNetV3-Large students (mean ± one sample SD). M3/M4 use five-fold cross-validation with three seeds (15 runs per model; common epochs 1–13 and 1–15) and show hard-label training and validation BCE. M6/M7 use a fixed 228-image validation split with three seeds (three runs per model; common epochs 1–7 and 1–13) and show validation BCE only. The full-student training objective differs under KD. Curves are comparable within each matched pair, not directly across validation protocols.
+
+Figure 5. Repeated CPU latency benchmarks. Series A: M0–M4. Series B: M0 and M6–M8. Points are medians of ten sessions, with Q1–Q3 whiskers on a logarithmic scale. Model sizes are reported in Table 4.

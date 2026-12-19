@@ -1,0 +1,4 @@
+category,n,accuracy,missed_damage,false_alarms,TP,TN
+chair,74,0.7567567567567568,8,10,29,27
+sofa,74,0.8648648648648649,4,6,33,31
+table,74,0.8513513513513513,3,8,34,29

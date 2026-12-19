@@ -1,0 +1,75 @@
+Notebook cell 28 — bootstrap utilities
+
+def boot_samples(groups, n_boot, seed):
+    ug, inv = np.unique(groups, return_inverse=True)
+    members = [np.where(inv == g)[0] for g in range(len(ug))]
+    first = np.array([m[0] for m in members]) if all(len(m) == 1 for m in members) else None
+    rng = np.random.RandomState(seed)
+    for _ in range(n_boot):
+        draw = rng.randint(0, len(ug), len(ug))
+        yield first[draw] if first is not None else np.concatenate([members[g] for g in draw])
+
+def boot_metrics_ci(yt, p, groups, n_boot=None, seed=SEED, thr=0.5):
+    # point estimates and 95 % percentile CIs for all classification metrics
+    n_boot = n_boot or CFG['n_boot']; point = clf_metrics(yt, p, thr); dist = {m: [] for m in METRICS}
+    for ix in boot_samples(groups, n_boot, seed):
+        if len(np.unique(yt[ix])) < 2: continue
+        r = clf_metrics(yt[ix], p[ix], thr)
+        for m in METRICS: dist[m].append(r[m])
+    return {m: (point[m], *np.nanpercentile(dist[m], [2.5, 97.5])) for m in METRICS}
+
+def paired_delta_ci(yt, p1, p2, groups, fn=roc_auc_score, n_boot=None, seed=SEED):
+    # difference fn(p1) - fn(p2) on identical resamples; returns (delta, lo, hi, share of resamples with delta <= 0)
+    d = []
+    for ix in boot_samples(groups, n_boot or CFG['n_boot'], seed):
+        if len(np.unique(yt[ix])) == 2: d.append(fn(yt[ix], p1[ix]) - fn(yt[ix], p2[ix]))
+    d = np.array(d); return fn(yt, p1) - fn(yt, p2), *np.percentile(d, [2.5, 97.5]), float((d <= 0).mean())
+print('bootstrap utilities ready')
+def paired_seed_delta(yt, a, b, groups, n_boot=None):
+    a,b=np.atleast_2d(a),np.atleast_2d(b)
+    def score(ix):
+        return np.mean([roc_auc_score(yt[ix],v[ix]) for v in a])-np.mean([roc_auc_score(yt[ix],v[ix]) for v in b])
+    ds=np.array([score(ix) for ix in boot_samples(groups,n_boot or CFG['n_boot'],SEED) if len(np.unique(yt[ix]))==2])
+    return score(np.arange(len(yt))), *np.percentile(ds,[2.5,97.5]), float((ds<=0).mean())
+
+Notebook cell 32 — model comparison and paired deltas (source code)
+
+OOF = {'M0': BASE['M0'][1], 'M1': BASE['M1'][1]}
+store = np.load(FUS_NPZ); OOF['M2'] = store[f"oof|adaptive|{FUS['wd']}|{SEEDS[0]}"]; OOF['M2_static'] = store[f"oof|static|{FUS['wd']}|{SEEDS[0]}"]
+W_OOF = store[f"w|adaptive|{FUS['wd']}|{SEEDS[0]}"]
+pd.DataFrame(dict(image_id=IDS[idx_dev], fold=fold[idx_dev], label=y[idx_dev], logit=OOF['M2'][idx_dev], prob=sigmoid(OOF['M2'][idx_dev]))).to_csv(DIRS['predictions'] / 'dev_oof_M2.csv', index=False)
+
+def seed_mean_row(gate):
+    s = FUS_RUNS[(FUS_RUNS.gate == gate) & (FUS_RUNS.wd == FUS['wd'])]
+    row = {c: s[c].mean() for c in s.columns if c.endswith('_mean') or c.endswith('_std')}
+    row['auroc_seed_std'] = s.auroc_mean.std(ddof=1)
+    return row
+
+CMP = pd.DataFrame([dict(model='M0', description='DINOv2 + LR', **summ(BASE['M0'][0]), auroc_seed_std=np.nan),
+                    dict(model='M1', description='DINOv2 + CLIP concat + LR', **summ(BASE['M1'][0]), auroc_seed_std=np.nan),
+                    dict(model='M2', description='DINOv2 + CLIP learnable fusion (adaptive gate), mean of 3 seeds', **seed_mean_row('adaptive')),
+                    dict(model='M2-static', description='control: same module, learned global weights, mean of 3 seeds', **seed_mean_row('static'))])
+FUSION_TABLE = save_table(CMP[['model', 'description', 'auroc_mean', 'auroc_std', 'auroc_seed_std', 'f1_mean', 'recall_mean', 'precision_mean', 'accuracy_mean', 'ap_mean']].round(4), 'table_learnable_fusion')
+
+OOF_SEEDS = {m: np.atleast_2d(OOF[m]) for m in ('M0', 'M1')}
+for m, g in [('M2', 'adaptive'), ('M2_static', 'static')]:
+    OOF_SEEDS[m] = np.stack([store[f"oof|{g}|{FUS['wd']}|{s}"] for s in SEEDS])
+for m in ('M2', 'M2_static'):
+    save_table(pd.DataFrame([dict(seed=s, fold=f, **clf_metrics(y[te], sigmoid(z[te]))) for s, z in zip(SEEDS, OOF_SEEDS[m]) for f, tr, te in dev_folds()]), f'{m}_fold_seed_metrics')
+
+gd = idx_dev; rows = []
+for a_, b_ in [('M1', 'M0'), ('M2', 'M1'), ('M2', 'M0'), ('M2', 'M2_static')]:
+    d, lo, hi, p0 = paired_seed_delta(y[gd], OOF_SEEDS[a_][:, gd], OOF_SEEDS[b_][:, gd], group[gd])
+    rows.append(dict(comparison=f'{a_} - {b_}', delta_auroc=d, ci95_low=lo, ci95_high=hi, share_resamples_leq_0=p0))
+FUSION_DELTAS = save_table(pd.DataFrame(rows).round(4), 'table_fusion_paired_deltas')
+
+print(f'Average DINOv2 gate weight on held-out folds: {np.nanmean(W_OOF):.3f} ± {np.nanstd(W_OOF):.3f} (CLIP = 1 - this). '
+      'Descriptive only: it shows whether the gate is non-degenerate, not where or why damage is found.')
+
+fig, ax = plt.subplots(1, 2, figsize=(11, 4)); lab = ['M0', 'M1', 'M2-static\n(control)', 'M2']; sel_rows = CMP.set_index('model').loc[['M0', 'M1', 'M2-static', 'M2']]
+for a_, (col, title) in zip(ax, [('auroc', 'AUROC'), ('f1', 'F1-score')]):
+    a_.bar(lab, sel_rows[f'{col}_mean'], yerr=sel_rows[f'{col}_std'], capsize=4, color=[MODEL_COLORS['M0'], MODEL_COLORS['M1'], '#bbbbbb', MODEL_COLORS['M2']])
+    a_.set_ylim(max(0.5, (sel_rows[f'{col}_mean'] - sel_rows[f'{col}_std']).min() - 0.03), 1.0)
+    a_.set_ylabel(f'mean dev {title} (±std over folds)')
+    a_.set_title(f'Feature fusion: {title}')
+save_fig(fig, 'fig03_learnable_fusion_comparison')

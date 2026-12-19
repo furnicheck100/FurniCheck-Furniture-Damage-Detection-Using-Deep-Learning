@@ -1,0 +1,7 @@
+{
+  "final_lock_sha256": "190718bde6780d16021edcd0b44e41333ed9bb79c4831a7331ad54100e77fcdc",
+  "test_count": 222,
+  "historical_test_predictions_sha256": "cbed243c1b96db6515b05981a4c2075313139f939987af4fde20eec38a8563c8",
+  "historical_seed_logits_sha256": "b2090295afa641f7850b062dab6df2ffdcad25fb02d38678d4a327142f1edf5e",
+  "note": "Original reserved test (222) has prior exposure; these are exploratory follow-up results, not pristine confirmation."
+}

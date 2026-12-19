@@ -1,0 +1,5 @@
+# Dataset metadata (no photographs)
+
+The primary 1,500-row metadata is derived from matching DINOv2-Small development_oof.csv (labels/category/fold) to full-student teacher_oof_targets.csv (original split/fold) by image ID, and DINOv2-Small test_predictions.csv (test labels/category). Identity and label agreement was checked against the full-student validation and test predictions. This reconstructs 1,050 train, 228 validation and 222 test IDs without guessing or modifying labels. Label 0 = good; 1 = damaged. The additional 60-row file uses the final additional-set manifest.
+
+These are research metadata from existing results, not an independent public photograph dataset. Search queries, collection dates, labelling rule, independent annotation agreement and source URLs remain to be documented by the research team. Exact count of prior test-image exposure is unknown. Do not present the additional set as independently sourced. Photograph reuse permissions remain unverified. Filenames were removed from the public additional-set manifest, predictions and provenance template; join with your private original using image IDs and SHA-256 hashes.

@@ -1,0 +1,63 @@
+{
+  "status": "completed",
+  "n": 222,
+  "outcome_counts": {
+    "TP": 96,
+    "TN": 86,
+    "FN": 15,
+    "FP": 25
+  },
+  "chair_missed_damage": 8,
+  "saved_outcome_counts": {
+    "TP": 96,
+    "TN": 87,
+    "FN": 15,
+    "FP": 24
+  },
+  "saved_chair_missed_damage": 8,
+  "binary_prediction_agreement_count": 221,
+  "referral_agreement_count": 221,
+  "max_abs_cpu_cam_logit_difference": 0.0,
+  "max_abs_saved_probability_difference": 0.009686999079939584,
+  "mean_abs_saved_logit_difference": 0.01051833959694458,
+  "saved_logit_differences_ge_original_5e-3": 157,
+  "historical_consistency_note": "Original GPU batch-128 logits are not an exact CPU batch-one reference; notebook cell 56 documents batch-size-dependent differences. Report all numerical and decision differences; Grad-CAM maps are for the CPU batch-one prediction.",
+  "max_abs_saved_logit_difference": 0.04020371014404289,
+  "provenance": {
+    "root": "D:\\Furniture_Damage_Detection_Training\\runs\\a7f0b042185200cc9ee9255d",
+    "lock_sha256": "9dbac75c19272febf67524f051a46c59e7c03ab1c43be4aac93dc56e39041d8d",
+    "checkpoint": "models/students/M4_T1_a0.3_seed42.pt",
+    "checkpoint_sha256": "32a7df283f480abfaa0b8187f70c23b8f64c509b0c62d24eb0f43387d5815b2a",
+    "model": "M4 (notebook ID; report M2, selected distilled MobileNetV3-Large)",
+    "inference_code_sha256": "6958c6aeb3b3381ed4688c2bdb9a3dfe164198952440bd682716132032184716",
+    "preprocessing_code_sha256": "0597f67cd3ca3ce94a69adfd361e8f558e2b6f7476f6de9bb2cdc05b1766c3e1",
+    "original_predictions_sha256": "cbed243c1b96db6515b05981a4c2075313139f939987af4fde20eec38a8563c8",
+    "calibration": {
+      "method": "none"
+    },
+    "thresholds": {
+      "classification": 0.48,
+      "t_low": 0.19,
+      "t_high": 0.5900000000000001
+    }
+  },
+  "environment": {
+    "python": "3.11.9",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "numpy": "2.4.6",
+    "pillow": "13.0.0",
+    "device": "cpu",
+    "intraop_threads": 4,
+    "interop_threads": 1
+  },
+  "metadata_sha256": "357d7cc7a17451b31054e6cf19e9fccabb676e9cbdbcfd019c0bf01575b0c9de",
+  "script_sha256": "e891911e2f02475dce22a98087d7da83275c05a757804708700ab1be536d5530",
+  "preprocessed_source": "D:\\Furniture_Damage_Detection_Preprocessed",
+  "scope": "post-hoc audit of original test split; no new training, threshold changes, or independent-source test",
+  "target_layer": "Student.features[-1] (last spatial feature stage)",
+  "method": "ReLU(sum_channel(spatial_mean(gradient of z or -z) * activation)); bilinear upsample to 224; per-map max normalization",
+  "example_selection": "One row per available category x historical saved binary outcome, smallest SHA-256('42|image_id'); all historical chair false negatives in a separate local sheet",
+  "padding_mass": "Sum of nonnegative upsampled map on pixels outside original content box / sum of map; undefined for zero maps. Saliency, not causal or source-independence evidence.",
+  "local_photos_only": "Do not publish original photos or overlays without appropriate permission."
+}

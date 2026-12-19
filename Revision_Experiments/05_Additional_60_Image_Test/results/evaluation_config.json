@@ -1,0 +1,74 @@
+{
+  "status": "completed",
+  "dataset_name": "real_external_unverified_source",
+  "source_type": "real",
+  "provenance_statement": "User-described real images; source and independence must be documented separately.",
+  "model_scope": "Original locked M0-M4 selected checkpoints; M5 referral policy. Not three-seed means. M6-M8 not evaluated.",
+  "original_comparison": "Original saved selected-checkpoint test predictions, not re-run or test tuned.",
+  "external": "D:\\External_Test_Real",
+  "n": 60,
+  "group_counts": {
+    "chair/good": 10,
+    "chair/damaged": 10,
+    "sofa/good": 10,
+    "sofa/damaged": 10,
+    "table/good": 10,
+    "table/damaged": 10
+  },
+  "exact_duplicate_check": "original raw SHA and decoded prepared pixels; within-new-set same checks",
+  "near_duplicate_screen": "64-bit dHash on prepared 224px images, Hamming <=4; heuristic only",
+  "near_duplicate_flags": 0,
+  "ack_near_matches": false,
+  "model_device": "cuda",
+  "batch_size": 1,
+  "threads": 4,
+  "environment": {
+    "python": "3.11.9",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "transformers": "5.27.0",
+    "sklearn": "1.9.1",
+    "numpy": "2.4.6",
+    "pillow": "13.0.0"
+  },
+  "lock": {
+    "lock_sha256": "9dbac75c19272febf67524f051a46c59e7c03ab1c43be4aac93dc56e39041d8d",
+    "model_artifacts": {
+      "M0": {
+        "artifact": "models/M0_lr.joblib",
+        "sha256": "5322ada987604cf24df696ec230c3c8688a5a3c748e70cff952bebb4e0a4b360"
+      },
+      "M1": {
+        "artifact": "models/M1_lr.joblib",
+        "sha256": "9e3dacf69e50355a7275a8f6d68086ceb28f52c365a280164b12aa49d875913b"
+      },
+      "M2": {
+        "artifact": "models/M2_fusion.pt",
+        "sha256": "b191a065ea4ab7ed4842255b0b7dad1cf99cdc83a3b962e7f576da683d4c0790"
+      },
+      "M3": {
+        "artifact": "models/students/M3_seed42.pt",
+        "sha256": "388ed0f7beb658711a7eb6333c07bb328655e315557e85ec88353fca94ac0893"
+      },
+      "M4": {
+        "artifact": "models/students/M4_T1_a0.3_seed42.pt",
+        "sha256": "32a7df283f480abfaa0b8187f70c23b8f64c509b0c62d24eb0f43387d5815b2a"
+      }
+    },
+    "thresholds": {
+      "classification": 0.48,
+      "t_low": 0.19,
+      "t_high": 0.5900000000000001
+    },
+    "calibration": {
+      "method": "none"
+    },
+    "pre_metadata_sha256": "357d7cc7a17451b31054e6cf19e9fccabb676e9cbdbcfd019c0bf01575b0c9de",
+    "pre_config_sha256": "bff4f75c9cef2d1c41246b1e496bcd7a875a1ddea56559a3d0c96728c72be8e9",
+    "original_predictions_sha256": "cbed243c1b96db6515b05981a4c2075313139f939987af4fde20eec38a8563c8",
+    "preprocessing_module_sha256": "0597f67cd3ca3ce94a69adfd361e8f558e2b6f7476f6de9bb2cdc05b1766c3e1",
+    "inference_module_sha256": "6958c6aeb3b3381ed4688c2bdb9a3dfe164198952440bd682716132032184716"
+  },
+  "bootstrap_note": "2,000 stratified image resamples, conditional on the fixed sample/source and model checkpoints; not source-level uncertainty.",
+  "script_sha256": "2ddbb84e89eb600cf936cfb9b57fd89742fbdfdae75554c0a1977d1f21f5df7c"
+}

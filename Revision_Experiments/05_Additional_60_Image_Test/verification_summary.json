@@ -1,0 +1,22 @@
+{
+  "run_path": "D:\\External_Test_Real",
+  "result_archive_sha256": "6ccadb86aab55103affd0a5cd8758f71a5d15e4a4d18de5b50a4aef205abeef3",
+  "n": 60,
+  "group_counts": {
+    "chair/good": 10,
+    "chair/damaged": 10,
+    "sofa/good": 10,
+    "sofa/damaged": 10,
+    "table/good": 10,
+    "table/damaged": 10
+  },
+  "overlap_previous_raw_sha256": 0,
+  "overlap_previous_prepared_pixel_sha256": 0,
+  "known_flagged_hashes_present": 0,
+  "reported_near_duplicate_flags": 0,
+  "locked_artifacts_match_previous_run": true,
+  "recomputed_binary_and_referral_counts_match": true,
+  "source_provenance": "Research team reports web-collected photographs. The supplied result archive does not include original source URLs or independent provenance verification. No claim of source independence.",
+  "prior_run_excluded": "The earlier 60-image collection is not part of the reported evaluation; original audit evidence remains in the earlier private archive.",
+  "models_evaluated": "M0\u2013M4 selected checkpoints, M5 decision policy; M6\u2013M8 not evaluated."
+}

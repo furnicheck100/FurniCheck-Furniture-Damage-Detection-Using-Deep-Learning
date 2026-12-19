@@ -1,0 +1,154 @@
+{
+  "protocol": {
+    "version": "comment7_full_finetune_v1",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "architecture": "original MobileNetV3-Large backbone + 960-to-1 linear head",
+    "initialization": "torchvision MobileNet_V3_Large_Weights.IMAGENET1K_V1, not original trained student",
+    "trainable": "all parameters; backbone BatchNorm in training mode",
+    "optimizer": "AdamW",
+    "backbone_lr": 0.0001,
+    "head_lr": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 16,
+    "eval_batch_size": 32,
+    "dropout": 0.0,
+    "augmentation": "none; original prepared 224x224",
+    "max_epochs": 25,
+    "patience": 5,
+    "early_stop_min_delta": 1e-05,
+    "early_stop_metric": "validation hard-label BCE, minimize",
+    "refit": "reinitialize each seed; fit on all 1,278 train+val images for its corresponding early-selected epoch count",
+    "kd_temperature": 1.0,
+    "kd_alpha_hard": 0.3,
+    "teacher": "locked M1 (DINOv2-Base+CLIP+LR); re-fit on applicable training-only out-of-fold features; no validation/test labels",
+    "threshold": 0.5,
+    "bootstrap_replicates": 2000,
+    "bootstrap": "paired stratified image bootstrap across six furniture-condition strata, mean metrics across fixed three seeds; conditional on trained seeds",
+    "precision": "CUDA FP16 autocast with GradScaler for training, FP32 evaluation, TF32 disabled",
+    "selection_scope": "original train (1050), validation (228); no test inputs or predictions until final checkpoint lock",
+    "historical_test_note": "Original reserved test (222) has prior exposure; these are exploratory follow-up results, not pristine confirmation.",
+    "script_sha256": "37fcc5a154c01ad44244485c5d514c017fe052f15f6d3c929fc1a27594c6c3e9",
+    "original_run": "D:\\Furniture_Damage_Detection_Training\\runs\\a7f0b042185200cc9ee9255d",
+    "original_lock_sha256": "9dbac75c19272febf67524f051a46c59e7c03ab1c43be4aac93dc56e39041d8d",
+    "original_inference_sha256": "6958c6aeb3b3381ed4688c2bdb9a3dfe164198952440bd682716132032184716",
+    "dataset": {
+      "metadata_sha256": "357d7cc7a17451b31054e6cf19e9fccabb676e9cbdbcfd019c0bf01575b0c9de",
+      "preprocessing_config_sha256": "bff4f75c9cef2d1c41246b1e496bcd7a875a1ddea56559a3d0c96728c72be8e9",
+      "image_ids_sha256": "521633ce66d969e5b3f2422934b13e3a298eb312bfccc55bc3376dfd43820a57"
+    },
+    "feature_cache_sha256": {
+      "dino_448_orig_dev.json": "52eee681c091d8f0f5982fa31b2ef0fedc506be648c861e10689b8d7d2f95625",
+      "dino_448_orig_dev.npz": "0bee749615148e42091e5c8be7027bf672344ffa5eb5f4cb3bc4b69ecea08d4f",
+      "clip_224_orig_dev.json": "1266f16e9c8a54eb7decc8f61eb48234a5c6d63e72cc3bc69c9cd998183e6602",
+      "clip_224_orig_dev.npz": "b0fc36ac372619d252d314047c44a10a9b8591d201f95608fb3edbf51a479913"
+    },
+    "imagenet_weights_url": "https://download.pytorch.org/models/mobilenet_v3_large-8738ca79.pth",
+    "imagenet_weights_sha256": "8738ca797c879b547d18bbd15da5736ff2557b2036a9af72225393ca61759a04",
+    "seed42_initial_state_sha256": "7eeb5102206625e2989f1910ec21be99d9b8bb019c33c1c40bc85cac982eeab1",
+    "teacher_locked_specification": {
+      "model_id": "M1",
+      "kind": "lr",
+      "res": 448,
+      "rep": "both",
+      "clip": true,
+      "C": 0.01,
+      "class_weight": null,
+      "use_clip": true,
+      "artifact": "models/M1_lr.joblib"
+    },
+    "teacher_oof_train_sha256": "6f28d8685cc464242c7ed1285edb83b3c5018a3c776b96bba6f809e72cd54c53",
+    "teacher_oof_dev_sha256": "2656c50c567bda526b2badf25ebc1333500dd4066624f21dd3a58ff3c676046b",
+    "teacher_train_folds": [
+      {
+        "fold": 0,
+        "fit_n": 846,
+        "held_out_n": 204,
+        "fit_id_sha256": "15d4517b471a4eabd18e0b1b98a2a4d60f1c9acb909ed8e3092a6c53ba634bdb",
+        "heldout_id_sha256": "cbaaae48d7ad00d75049131e86b5ee0cb3adf8c3bc74fe8a95fa6a095b2bde69"
+      },
+      {
+        "fold": 1,
+        "fit_n": 842,
+        "held_out_n": 208,
+        "fit_id_sha256": "18a7e77fed616d0610a9db1335a1c4a85cf23ebfe7bf05d7f118f7c4121ca845",
+        "heldout_id_sha256": "9f7a40714d14689e14a51e188f503c7aa775d7d28f54b734d2e28e098d12c556"
+      },
+      {
+        "fold": 2,
+        "fit_n": 829,
+        "held_out_n": 221,
+        "fit_id_sha256": "ccb7127c56a54981dab4617ea45aaa70dc78a166475a5bb5d1054753144cc426",
+        "heldout_id_sha256": "0363bd788172d4f95fecca55c44499c72ec46382d1dbf2de7b09660b2ffb8bd3"
+      },
+      {
+        "fold": 3,
+        "fit_n": 849,
+        "held_out_n": 201,
+        "fit_id_sha256": "12864c65c52eadca0d78ed8334d7f60af9d942fe2a58ec0d1ee0c679f0655a00",
+        "heldout_id_sha256": "7da52d587bb7b3eaa078a0ac40c2f1ef5dd954d51f2b291557f6a779d2c43c86"
+      },
+      {
+        "fold": 4,
+        "fit_n": 834,
+        "held_out_n": 216,
+        "fit_id_sha256": "15b779155da202cab93cca10ed95fb568f9cb50d44ff73f430daa1f9e3d2e53c",
+        "heldout_id_sha256": "1f66d3077bcaa00e308aa16b8592e95c830f6fbe41985086dba53cc06f169ecf"
+      }
+    ],
+    "teacher_dev_folds": [
+      {
+        "fold": 0,
+        "fit_n": 1020,
+        "held_out_n": 258,
+        "fit_id_sha256": "4e90326f3e19f7e8f83443b575fa7d310b639644f8932c9bed71c932311b64ea",
+        "heldout_id_sha256": "ef0c9cc256642395c21fb39cb5c69f47223bff9ff97bfa4d1cd6c896a933954c"
+      },
+      {
+        "fold": 1,
+        "fit_n": 1020,
+        "held_out_n": 258,
+        "fit_id_sha256": "1d555b1674a7db9252d486670e1d04cbc3757a1805d11728d4200d120b701099",
+        "heldout_id_sha256": "e064e2fc65f81681cda5926f1bc5e1a6c18a57980d973894cecb5db582588af9"
+      },
+      {
+        "fold": 2,
+        "fit_n": 1021,
+        "held_out_n": 257,
+        "fit_id_sha256": "75d371c255c18ec783400341031b569364c4dfdc7918ba2d278af5e57397ef76",
+        "heldout_id_sha256": "4f42089ff76181a135daa381be39fb935a6894615f4acc255cf9083fbd89e6a2"
+      },
+      {
+        "fold": 3,
+        "fit_n": 1025,
+        "held_out_n": 253,
+        "fit_id_sha256": "ce9ab97d06ae00ab44508b9ba5c8aae677946de10e81b5ccbbde51ef022c529a",
+        "heldout_id_sha256": "b14cdea0bce2ae7a3f6f8312d2aa6a82c8192f040913acce83671c7eb483743e"
+      },
+      {
+        "fold": 4,
+        "fit_n": 1026,
+        "held_out_n": 252,
+        "fit_id_sha256": "c6b6ad91078980124d55dfaeb19ba92b5b1c5f2aea44b98c8514759af9372e33",
+        "heldout_id_sha256": "1ef020763b1e8fd536afaa5a8f43eff078d3557dd525f63b2ef8c164929e2ffa"
+      }
+    ],
+    "environment": {
+      "python": "3.11.9",
+      "torch": "2.11.0+cu128",
+      "torchvision": "0.26.0+cu128",
+      "numpy": "2.4.6",
+      "sklearn": "1.9.1",
+      "pillow": "13.0.0",
+      "cuda": "12.8",
+      "cudnn": 91900,
+      "gpu": "NVIDIA GeForce RTX 3060 Ti",
+      "gpu_vram_bytes": 8589410304,
+      "system": "Windows-10-10.0.26300-SP0"
+    }
+  },
+  "protocol_sha256": "d4291e6a98a468573e65273e28fcf6787382e89a68b2f0cdc89e2c790f85fe3a"
+}
